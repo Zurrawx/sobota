@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pilne pismo</title>
+<meta property="og:title" content="Pilne pismo do Ciebie 📬">
+<meta property="og:description" content="Wymaga odpowiedzi. Nie ignorować.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* ===================== USTAWIENIA (możesz zmienić) =====================
+   Zmień je w skrypcie na dole pliku: KANAL, ONA, JA, GODZINY. */
+
+/* Układ: jedna karta-liścik na środku ciemnego, winnego tła z unoszącymi się sercami */
+:root{
+  --wino:#2b0d19;      /* tło */
+  --wino-2:#43142a;    /* karta */
+  --roz:#f7cdd6;       /* tekst jasny */
+  --malina:#ec4d76;    /* akcent */
+  --zloto:#ebc47f;     /* detale */
+  --mgla:rgba(247,205,214,.62);
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-reka:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --f-text:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{min-height:100%;margin:0}
+body{
+  background:radial-gradient(120% 90% at 50% 0%,#4a1630 0%,var(--wino) 60%) fixed,var(--wino);
+  color:var(--roz);font-family:var(--f-text);font-size:16px;line-height:1.5;
+  display:flex;align-items:center;justify-content:center;
+  padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+}
+#tlo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+.karta{
+  position:relative;z-index:1;width:100%;max-width:440px;
+  background:linear-gradient(165deg,var(--wino-2),#2f0e1d);
+  border:1px solid rgba(235,196,127,.35);
+  border-radius:22px;
+  padding:40px 28px 32px;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.6),inset 0 0 0 6px rgba(235,196,127,.06);
+  text-align:center;
+}
+.karta::before,.karta::after{ /* złote narożniki jak na zaproszeniu */
+  content:"";position:absolute;width:38px;height:38px;border:1.5px solid var(--zloto);opacity:.55;
+}
+.karta::before{top:12px;left:12px;border-right:0;border-bottom:0;border-top-left-radius:12px}
+.karta::after{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-right-radius:12px}
+
+.ekran{display:flex;flex-direction:column;align-items:center;gap:18px;animation:wejscie .6s cubic-bezier(.2,.8,.2,1) both}
+[hidden]{display:none!important}
+@keyframes wejscie{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+.reka{font-family:var(--f-reka);font-size:1.7rem;color:var(--zloto);line-height:1.1}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--malina);font-weight:600}
+p{margin:0;color:var(--mgla);max-width:32ch}
+.data{
+  font-family:var(--f-text);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--zloto);
+  border-top:1px solid rgba(235,196,127,.35);border-bottom:1px solid rgba(235,196,127,.35);padding:6px 14px;
+}
+
+/* koperta */
+.koperta{width:170px;height:118px;position:relative;cursor:pointer;margin:8px 0 4px;border:0;background:none;padding:0}
+.koperta svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.koperta:hover svg,.koperta:focus-visible svg{transform:translateY(-3px) rotate(-2deg)}
+.koperta svg{transition:transform .3s}
+.pulsuje{animation:puls 1.6s ease-in-out infinite;transform-origin:center}
+@keyframes puls{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* przyciski */
+.przyciski{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px;width:100%;position:relative}
+button{font:inherit;cursor:pointer}
+.btn{
+  border:0;border-radius:999px;padding:14px 30px;font-weight:700;font-size:1.05rem;letter-spacing:.01em;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn:focus-visible,.godz:focus-visible,.koperta:focus-visible{outline:3px solid var(--zloto);outline-offset:3px}
+.tak{background:var(--malina);color:#fff;box-shadow:0 10px 24px -8px rgba(236,77,118,.8)}
+.tak:hover{transform:translateY(-2px) scale(1.03)}
+.nie{background:transparent;color:var(--roz);border:1.5px solid rgba(247,205,214,.4);transition:left .25s,top .25s,transform .2s}
+.nie.ucieka{position:fixed;z-index:5}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+/* godziny */
+.siatka{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.godz{
+  border:1.5px solid rgba(247,205,214,.28);background:rgba(255,255,255,.03);color:var(--roz);
+  border-radius:14px;padding:12px 0;font-family:var(--f-display);font-size:1.25rem;font-variant-numeric:tabular-nums;
+  transition:all .18s;
+}
+.godz:hover{border-color:var(--zloto)}
+.godz[aria-pressed="true"]{background:var(--malina);border-color:var(--malina);color:#fff;transform:scale(1.04)}
+.inna{display:flex;align-items:center;gap:10px;color:var(--mgla);font-size:.95rem}
+.inna input{
+  font:inherit;font-size:1.05rem;color:var(--roz);background:rgba(255,255,255,.05);
+  border:1.5px solid rgba(247,205,214,.28);border-radius:12px;padding:8px 10px;font-variant-numeric:tabular-nums;
+}
+.inna input:focus{outline:2px solid var(--zloto);outline-offset:2px}
+textarea{
+  width:100%;font:inherit;font-size:.95rem;color:var(--roz);background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(247,205,214,.22);border-radius:14px;padding:10px 12px;resize:none;min-height:64px;
+}
+textarea::placeholder{color:rgba(247,205,214,.4)}
+textarea:focus{outline:2px solid var(--zloto);outline-offset:2px}
+
+.wielka-godz{font-family:var(--f-display);font-size:3.6rem;font-weight:600;color:var(--zloto);line-height:1;font-variant-numeric:tabular-nums}
+.drobne{font-size:.85rem;color:rgba(247,205,214,.5)}
+.kopiuj{background:none;border:1px dashed rgba(235,196,127,.55);color:var(--zloto);border-radius:999px;padding:8px 16px;font-size:.9rem}
+.status{font-size:.85rem;min-height:1.3em;color:var(--mgla)}
+.podpis{font-family:var(--f-reka);font-size:1.5rem;color:var(--roz);margin-top:4px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (max-width:380px){ .karta{padding:34px 20px 28px} .siatka{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+<canvas id="tlo" aria-hidden="true"></canvas>
+
+<main class="karta">
+
+  <!-- 0. koperta -->
+  <section class="ekran" id="e0">
+    <div class="reka">Uwaga, przesyłka!</div>
+    <h1>Przyszło do Ciebie <em>pilne</em> pismo urzędowe</h1>
+    <button class="koperta" id="otworz" aria-label="Otwórz liścik">
+      <svg viewBox="0 0 170 118" aria-hidden="true">
+        <rect x="1" y="1" width="168" height="116" rx="10" fill="#f7cdd6"/>
+        <path d="M1 12 L85 70 L169 12" fill="none" stroke="#d9a2b0" stroke-width="2"/>
+        <path d="M1 116 L64 56 M169 116 L106 56" fill="none" stroke="#e4b3bf" stroke-width="2"/>
+        <g class="pulsuje" style="transform-box:fill-box">
+          <path d="M85 82 C70 70 62 62 62 53 C62 46 67 41 74 41 C79 41 83 44 85 48 C87 44 91 41 96 41 C103 41 108 46 108 53 C108 62 100 70 85 82Z" fill="#ec4d76"/>
+        </g>
+      </svg>
+    </button>
+    <p class="drobne">Otwórz, zanim się przeterminuje</p>
+  </section>
+
+  <!-- 1. pytanie -->
+  <section class="ekran" id="e1" hidden>
+    <div class="reka" id="powitanie">Hej, piękna</div>
+    <h1>Czy jesteś chętna na <em>randkę</em> w sobotę?</h1>
+    <div class="data" id="dataSoboty">sobota</div>
+    <div class="przyciski" id="przyciski">
+      <button class="btn tak" id="tak">Tak!</button>
+      <button class="btn nie" id="nie">Nie</button>
+    </div>
+    <p class="drobne" id="podpowiedz">&nbsp;</p>
+  </section>
+
+  <!-- 2. godzina -->
+  <section class="ekran" id="e2" hidden>
+    <div class="reka">Dobra decyzja!</div>
+    <h1>O której mam po Ciebie <em>podjechać</em>?</h1>
+    <p class="drobne">Karoca w serwisie, będzie zwykły samochód.</p>
+    <div class="siatka" id="siatka" role="group" aria-label="Godziny"></div>
+    <label class="inna" for="innaGodz">albo inna godzina:
+      <input type="time" id="innaGodz" step="900">
+    </label>
+    <textarea id="dopisek" maxlength="300" placeholder="Życzenia specjalne (np. pizza, kino, porwanie na lody)"></textarea>
+    <button class="btn tak" id="potwierdz" disabled>Potwierdzam</button>
+  </section>
+
+  <!-- 3. potwierdzenie -->
+  <section class="ekran" id="e3" hidden>
+    <div class="reka">Umowa podpisana</div>
+    <h1>Klamka zapadła, nie ma odwrotu</h1>
+    <div class="data" id="dataSoboty2">sobota</div>
+    <div class="wielka-godz" id="wybranaGodz">18:00</div>
+    <p>Do zobaczenia w sobotę. Reklamacji nie przyjmujemy.</p>
+    <div class="status" id="status" role="status"></div>
+    <button class="kopiuj" id="kopiuj" hidden>Skopiuj odpowiedź i wyślij mi ją</button>
+    <div class="podpis" id="podpis"></div>
+  </section>
+
+  <!-- 3b. jednak nie -->
+  <section class="ekran" id="e4" hidden>
+    <div class="reka">Auć.</div>
+    <h1>Rozumiem. Idę popłakać w poduszkę</h1>
+    <p>Żartuję. Dzięki za szczerość, może innym razem!</p>
+    <div class="status" id="status2" role="status"></div>
+  </section>
+
+</main>
+
+<script>
+/* ========================= USTAWIENIA =========================
+   KANAL  – nazwa kanału w aplikacji ntfy, którą subskrybujesz na telefonie.
+            Trzymaj ją w tajemnicy (kto zna nazwę, widzi wiadomości).
+   ONA    – jej imię do powitania (zostaw "" żeby było "Hej, piękna").
+   JA     – Twój podpis na końcu (zostaw "" żeby nie było podpisu).
+   GODZINY – godziny do wyboru.                                     */
+const KANAL   = "randka-6386c2a3e694";
+const ONA     = "Oliwia";
+const JA      = "";
+const GODZINY = ["15:00","16:00","17:00","18:00","19:00","20:00"];
+/* ============================================================== */
+
+const $ = id => document.getElementById(id);
+const pokaz = id => { document.querySelectorAll(".ekran").forEach(s => s.hidden = s.id !== id); };
+
+// najbliższa sobota (dziś, jeśli dziś sobota)
+const miesiace = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+const d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+const sobota = `sobota · ${d.getDate()} ${miesiace[d.getMonth()]}`;
+$("dataSoboty").textContent = sobota;
+$("dataSoboty2").textContent = sobota;
+if (ONA) $("powitanie").textContent = `Hej, ${ONA}`;
+if (JA)  $("podpis").textContent = `— ${JA}`;
+
+// powiadomienie na telefon przez ntfy.sh
+async function powiadom(tytul, tresc) {
+  try {
+    const r = await fetch(`https://ntfy.sh/${encodeURIComponent(KANAL)}?title=${encodeURIComponent(tytul)}&tags=heart`, {
+      method: "POST", body: tresc
+    });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+// 0 → 1
+$("otworz").addEventListener("click", () => { pokaz("e1"); });
+
+// "Nie" ucieka (5 razy), potem daje się kliknąć
+const nie = $("nie"); let ucieczki = 0;
+const teksty = ["Pudło!","Ten przycisk jest zepsuty","Spróbuj tego obok","Serio, on nie działa","No weź…"];
+function uciekaj(ev) {
+  if (ucieczki >= 5) return;
+  ev.preventDefault();
+  ucieczki++;
+  const b = nie.getBoundingClientRect();
+  const maxX = window.innerWidth - b.width - 16, maxY = window.innerHeight - b.height - 16;
+  nie.classList.add("ucieka");
+  nie.style.left = Math.max(16, Math.random() * maxX) + "px";
+  nie.style.top  = Math.max(16, Math.random() * maxY) + "px";
+  nie.textContent = teksty[ucieczki - 1];
+  const tak = $("tak"); tak.style.transform = `scale(${1 + ucieczki * 0.12})`;
+  $("podpowiedz").textContent = ucieczki >= 5 ? "Dobra, dobra, już działa. Ale wszystko widzę." : " ";
+}
+nie.addEventListener("mouseenter", uciekaj);
+nie.addEventListener("touchstart", uciekaj, { passive: false });
+nie.addEventListener("click", async ev => {
+  if (ucieczki < 5) { uciekaj(ev); return; }
+  nie.classList.remove("ucieka"); nie.style.cssText = "";
+  pokaz("e4");
+  const ok = await powiadom("Randka: odpowiedz NIE", `Odpowiedziała: nie (${sobota}).`);
+  $("status2").textContent = ok ? "" : "";
+});
+
+// 1 → 2
+$("tak").addEventListener("click", () => {
+  nie.classList.remove("ucieka"); nie.style.cssText = "";
+  pokaz("e2");
+  powiadom("Randka: TAK!", `Powiedziała TAK na randkę (${sobota}). Teraz wybiera godzinę…`);
+});
+
+// godziny
+let wybrana = "";
+const siatka = $("siatka");
+GODZINY.forEach(g => {
+  const b = document.createElement("button");
+  b.className = "godz"; b.type = "button"; b.textContent = g; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => { wybierz(g); $("innaGodz").value = ""; });
+  siatka.appendChild(b);
+});
+function wybierz(g) {
+  wybrana = g;
+  siatka.querySelectorAll(".godz").forEach(x => x.setAttribute("aria-pressed", String(x.textContent === g)));
+  $("potwierdz").disabled = !g;
+}
+$("innaGodz").addEventListener("input", e => wybierz(e.target.value));
+
+// 2 → 3
+$("potwierdz").addEventListener("click", async () => {
+  if (!wybrana) return;
+  const dopisek = $("dopisek").value.trim();
+  $("wybranaGodz").textContent = wybrana;
+  pokaz("e3"); serduszka(20);
+  $("status").textContent = "Wysyłam odpowiedź…";
+  const tresc = `Sobota, ${sobota.replace("sobota · ", "")}: przyjedź po nią o ${wybrana}.` + (dopisek ? `\nDopisek: ${dopisek}` : "");
+  const ok = await powiadom(`Randka: ${wybrana}`, tresc);
+  if (ok) {
+    $("status").textContent = "Odpowiedź dotarła. Cofnąć się już nie da.";
+  } else {
+    $("status").textContent = "Nie udało się wysłać automatycznie. Skopiuj odpowiedź i wyślij mi ją w wiadomości.";
+    const k = $("kopiuj"); k.hidden = false;
+    k.onclick = async () => {
+      const txt = `Tak! Przyjedź po mnie w sobotę o ${wybrana} ♥` + (dopisek ? ` (${dopisek})` : "");
+      try { await navigator.clipboard.writeText(txt); k.textContent = "Skopiowane, wklej mi to w czacie"; }
+      catch (e) { k.textContent = txt; }
+    };
+  }
+});
+
+/* ---------- tło: unoszące się serduszka ---------- */
+const cv = $("tlo"), cx = cv.getContext("2d");
+const ruch = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, dpr, serca = [];
+function rozmiar(){ dpr = Math.min(2, devicePixelRatio || 1); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+addEventListener("resize", rozmiar); rozmiar();
+const kolory = ["#ec4d76","#f7cdd6","#ebc47f","#c23a60"];
+function nowe(wybuch){
+  return {
+    x: wybuch ? W/2 + (Math.random()-.5)*W*.4 : Math.random()*W,
+    y: wybuch ? H*.55 : H + 20*dpr,
+    s: (6 + Math.random()*12) * dpr,
+    vy: wybuch ? -(2 + Math.random()*5)*dpr : -(.3 + Math.random()*.7)*dpr,
+    vx: wybuch ? (Math.random()-.5)*6*dpr : 0,
+    f: Math.random()*6.28, a: wybuch ? .9 : .1 + Math.random()*.2,
+    k: kolory[(Math.random()*kolory.length)|0], w: !!wybuch
+  };
+}
+const TLO = 7; // ile serduszek unosi się w tle
+for (let i = 0; i < TLO; i++) { const s = nowe(false); s.y = Math.random()*H; serca.push(s); }
+function serduszka(n){ if (ruch) for (let i = 0; i < n; i++) serca.push(nowe(true)); }
+function serce(x,y,s){
+  cx.beginPath();
+  cx.moveTo(x, y + s*.3);
+  cx.bezierCurveTo(x, y, x - s*.5, y, x - s*.5, y + s*.3);
+  cx.bezierCurveTo(x - s*.5, y + s*.6, x, y + s*.8, x, y + s);
+  cx.bezierCurveTo(x, y + s*.8, x + s*.5, y + s*.6, x + s*.5, y + s*.3);
+  cx.bezierCurveTo(x + s*.5, y, x, y, x, y + s*.3);
+  cx.fill();
+}
+function klatka(){
+  cx.clearRect(0,0,W,H);
+  serca = serca.filter(s => s.y > -40*dpr && s.a > 0.01);
+  while (serca.filter(s => !s.w).length < TLO) serca.push(nowe(false));
+  for (const s of serca){
+    s.f += .02; s.y += s.vy; s.x += s.vx + Math.sin(s.f)*.4*dpr;
+    if (s.w){ s.vy += .06*dpr; s.vx *= .99; s.a -= .006; }
+    cx.globalAlpha = Math.max(0, s.a); cx.fillStyle = s.k; serce(s.x, s.y, s.s);
+  }
+  cx.globalAlpha = 1;
+  if (ruch) requestAnimationFrame(klatka);
+}
+klatka();
+</script>
+</body>
+</html>
