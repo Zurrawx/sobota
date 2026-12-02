@@ -55,7 +55,7 @@ body{
 .karta::before{top:12px;left:12px;border-right:0;border-bottom:0;border-top-left-radius:12px}
 .karta::after{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-right-radius:12px}
 
-.ekran{display:flex;flex-direction:column;align-items:center;gap:18px;animation:wejscie .6s cubic-bezier(.2,.8,.2,1) both}
+.ekran{display:flex;flex-direction:column;align-items:center;gap:18px;animation:wejscie .6s cubic-bezier(.2,.8,.2,1) backwards}
 [hidden]{display:none!important}
 @keyframes wejscie{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 
@@ -87,7 +87,7 @@ button{font:inherit;cursor:pointer}
 .tak{background:var(--malina);color:#fff;box-shadow:0 10px 24px -8px rgba(236,77,118,.8)}
 .tak:hover{transform:translateY(-2px) scale(1.03)}
 .nie{background:transparent;color:var(--roz);border:1.5px solid rgba(247,205,214,.4);transition:left .25s,top .25s,transform .2s}
-.nie.ucieka{position:fixed;z-index:5}
+.nie.ucieka{position:fixed;z-index:5;background:var(--roz);color:var(--wino);border-color:var(--roz);box-shadow:0 8px 22px -6px rgba(0,0,0,.7);white-space:nowrap}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 
 /* godziny */
@@ -238,14 +238,24 @@ function uciekaj(ev) {
   if (ucieczki >= 5) return;
   ev.preventDefault();
   ucieczki++;
-  const b = nie.getBoundingClientRect();
-  const maxX = window.innerWidth - b.width - 16, maxY = window.innerHeight - b.height - 16;
-  nie.classList.add("ucieka");
-  nie.style.left = Math.max(16, Math.random() * maxX) + "px";
-  nie.style.top  = Math.max(16, Math.random() * maxY) + "px";
   nie.textContent = teksty[ucieczki - 1];
   const tak = $("tak"); tak.style.transform = `scale(${1 + ucieczki * 0.12})`;
   $("podpowiedz").textContent = ucieczki >= 5 ? "Dobra, dobra, już działa. Ale wszystko widzę." : " ";
+  nie.classList.add("ucieka");
+  // szukamy miejsca, gdzie przycisk nie zasłoni napisów ani przycisku "Tak"
+  const b = nie.getBoundingClientRect(), m = 12;
+  const maxX = Math.max(m, innerWidth - b.width - m), maxY = Math.max(m, innerHeight - b.height - m);
+  const zajete = ["#e1 .reka", "#e1 h1", "#dataSoboty", "#tak", "#podpowiedz"]
+    .map(s => document.querySelector(s).getBoundingClientRect());
+  const koliduje = (x, y) => zajete.some(r =>
+    x < r.right + m && x + b.width > r.left - m && y < r.bottom + m && y + b.height > r.top - m);
+  let x, y, proby = 0;
+  do {
+    x = m + Math.random() * (maxX - m);
+    y = m + Math.random() * (maxY - m);
+  } while (koliduje(x, y) && ++proby < 200);
+  nie.style.left = x + "px";
+  nie.style.top  = y + "px";
 }
 nie.addEventListener("mouseenter", uciekaj);
 nie.addEventListener("touchstart", uciekaj, { passive: false });
